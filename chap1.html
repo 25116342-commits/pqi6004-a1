@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: #f2f1eb; color: #3d1d26; line-height: 1.6; padding: 32px 18px; }
+  .container { max-width: 960px; margin: 0 auto; }
+  .hero { background: #9b2a48; color: #f2f1eb; border-radius: 18px; padding: 34px 30px; margin-bottom: 24px; border-bottom: 6px solid #f9a8bb; }
+  .hero .script { font-family: 'Pinyon Script', cursive; font-size: 2.1rem; color: #f9a8bb; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 2rem; margin: 4px 0 6px; }
+  .card { background: #fff; border-radius: 16px; padding: 26px 28px; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(155,42,72,0.06); }
+  h2 { font-family: 'Playfair Display', serif; color: #9b2a48; font-size: 1.45rem; margin-bottom: 12px; border-bottom: 1px solid #f9a8bb; padding-bottom: 6px; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .box { background: #f2f1eb; border: 1px solid #f9a8bb; border-radius: 12px; padding: 18px; }
+  .box h3 { font-family: 'Playfair Display', serif; color: #9b2a48; font-size: 1.06rem; margin-bottom: 6px; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-top: 14px; }
+  .flip-card { perspective: 900px; height: 155px; cursor: pointer; }
+  .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.55s; transform-style: preserve-3d; }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+    border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  }
+  .flip-front { background: #9b2a48; color: #f2f1eb; border: 2px solid #f9a8bb; }
+  .flip-front h4 { font-family: 'Playfair Display', serif; font-size: 1.02rem; }
+  .flip-front span { font-size: 0.72rem; opacity: 0.85; margin-top: 6px; color: #f9a8bb; }
+  .flip-back { background: #fff7f9; color: #3d1d26; border: 2px solid #9b2a48; transform: rotateY(180deg); font-size: 0.82rem; }
+  .comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .comp { background: #fff7f9; border-top: 3px solid #9b2a48; border-radius: 10px; padding: 14px; }
+  .comp .num { font-family: 'Playfair Display', serif; font-weight: 700; color: #9b2a48; font-size: 1.2rem; }
+  .app-box { background: linear-gradient(135deg, #fff5f8, #f2f1eb); border: 2px solid #f9a8bb; border-radius: 16px; padding: 24px 28px; }
+  .app-box ul { padding-left: 20px; }
+  .app-box li { margin-bottom: 8px; font-size: 0.94rem; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <span class="script">Chapter 01</span>
+    <h1>Curriculum Introduction</h1>
+    <p>Exploring Definitions, Core Components &amp; Five Classifications of Curriculum</p>
+  </div>
+
+  <div class="card">
+    <h2>Narrow vs. Broad Definitions</h2>
+    <div class="two-col">
+      <div class="box">
+        <h3>Traditional / Prescriptive (Ralph Tyler)</h3>
+        <p style="font-size:0.92rem;">A structured plan of educational objectives, selected content, and measurable learning outcomes.</p>
+      </div>
+      <div class="box">
+        <h3>Broad / Experiential (Hilda Taba; Marsh &amp; Willis)</h3>
+        <p style="font-size:0.92rem;">All planned and unplanned learning experiences students undergo under the guidance of the school.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Four Core Components of Curriculum</h2>
+    <div class="comp-grid">
+      <div class="comp"><div class="num">01</div><h4>Aims, Goals &amp; Objectives</h4><p style="font-size:0.87rem;">Clarifies why a topic is taught and intended outcomes.</p></div>
+      <div class="comp"><div class="num">02</div><h4>Subject Matter / Content</h4><p style="font-size:0.87rem;">Key knowledge, concepts, and skills selected.</p></div>
+      <div class="comp"><div class="num">03</div><h4>Learning Experiences</h4><p style="font-size:0.87rem;">How students actively engage via strategies &amp; activities.</p></div>
+      <div class="comp"><div class="num">04</div><h4>Evaluation</h4><p style="font-size:0.87rem;">Measures objectives met and guides improvement.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Interactive: Five Classifications of Curriculum</h2>
+    <p style="font-size:0.92rem; color:#5c3340;">Click any card below to flip and reveal its real-world classroom meaning:</p>
+    <div class="flip-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><h4>Official / Written</h4><span>Tap to flip</span></div>
+          <div class="flip-back">Formal policy documents and syllabi such as Malaysia’s <strong>DSKP</strong>.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><h4>Taught / Operational</h4><span>Tap to flip</span></div>
+          <div class="flip-back">What the teacher actually delivers based on time, resources, and pedagogy.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><h4>Assessed Curriculum</h4><span>Tap to flip</span></div>
+          <div class="flip-back">What is formally tested via exams and Classroom-Based Assessment (<strong>PBD</strong>).</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><h4>Hidden Curriculum</h4><span>Tap to flip</span></div>
+          <div class="flip-back">Unspoken values, norms, and attitudes absorbed from classroom culture and teacher modeling.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><h4>Null Curriculum</h4><span>Tap to flip</span></div>
+          <div class="flip-back">Topics excluded intentionally or unintentionally—implicitly signaling what is less critical.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-box">
+    <h2 style="border:none; margin-bottom:6px; padding-bottom:0;">Real-World Reflection &amp; Future Application</h2>
+    <ul>
+      <li>Look beyond the written DSKP checklist to remain intentional about the <strong>hidden curriculum</strong> I model through classroom interactions.</li>
+      <li>Audit my lesson delivery regularly so that my <strong>taught and assessed</strong> practices stay tightly aligned with intended learning goals rather than teaching solely to exams.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
