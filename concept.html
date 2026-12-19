@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: #f2f1eb; color: #3d1d26; line-height: 1.65; padding: 32px 18px; }
+  .container { max-width: 960px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 26px; padding-bottom: 14px; border-bottom: 2px solid #f9a8bb; }
+  .header .script { font-family: 'Pinyon Script', cursive; font-size: 2.3rem; color: #9b2a48; }
+  .header h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #9b2a48; margin-top: -6px; }
+  .chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .ch-card {
+    background: #fff; border-radius: 16px; padding: 22px; border-top: 5px solid #9b2a48;
+    box-shadow: 0 6px 18px rgba(155,42,72,0.06);
+  }
+  .ch-label {
+    display: inline-block; background: #f9a8bb; color: #9b2a48; font-size: 0.75rem;
+    font-weight: 600; text-transform: uppercase; padding: 3px 11px; border-radius: 99px; margin-bottom: 8px;
+  }
+  .ch-card h3 { font-family: 'Playfair Display', serif; color: #9b2a48; font-size: 1.15rem; margin-bottom: 6px; }
+  .ch-card p { font-size: 0.92rem; }
+  .interactive-timeline {
+    background: #fff; border-radius: 18px; padding: 30px; border: 1px solid #f9a8bb;
+    box-shadow: 0 8px 22px rgba(155,42,72,0.07);
+  }
+  .interactive-timeline h2 { font-family: 'Playfair Display', serif; color: #9b2a48; font-size: 1.55rem; margin-bottom: 6px; }
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+  .era-btn {
+    flex: 1; min-width: 170px; padding: 12px 16px; border: 2px solid #f9a8bb; border-radius: 12px;
+    background: #f2f1eb; color: #9b2a48; font-family: 'Playfair Display', serif; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-size: 0.95rem;
+  }
+  .era-btn.active, .era-btn:hover { background: #9b2a48; color: #f2f1eb; border-color: #9b2a48; }
+  .era-panel {
+    display: none; background: #fff7f9; border-left: 5px solid #9b2a48;
+    border-radius: 0 14px 14px 0; padding: 22px 24px; animation: fade 0.3s ease;
+  }
+  .era-panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .era-panel h3 { font-family: 'Playfair Display', serif; color: #9b2a48; font-size: 1.25rem; margin-bottom: 8px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag { background: #f9a8bb; color: #3d1d26; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="script">Overview</div>
+    <h1>Key Course Concepts</h1>
+    <p style="color:#5c3340;">Core Frameworks &amp; Malaysia’s Curriculum Evolution in Practice</p>
+  </div>
+
+  <div class="chapters">
+    <div class="ch-card">
+      <span class="ch-label">Chapter 01</span>
+      <h3>Curriculum Introduction</h3>
+      <p>Scholarly definitions, four core components, and the five classifications of curriculum.</p>
+    </div>
+    <div class="ch-card">
+      <span class="ch-label">Chapter 02</span>
+      <h3>Four Design Orientations</h3>
+      <p>Comparing Subject-, Learner-, Problem-, and Society-Centered approaches.</p>
+    </div>
+    <div class="ch-card">
+      <span class="ch-label">Chapter 03</span>
+      <h3>Curriculum Planning</h3>
+      <p>Why planning matters and how national standards translate into the Daily Lesson Plan (DLP).</p>
+    </div>
+  </div>
+
+  <div class="interactive-timeline">
+    <h2>Interactive Timeline: Malaysia’s Curriculum Evolution</h2>
+    <p style="font-size:0.94rem; color:#5c3340;">Click each era below to explore how Malaysia’s national school curriculum shifted over time:</p>
+    <div class="tab-bar">
+      <button class="era-btn active" onclick="showEra(0, this)">KBSR / KBSM (1980s–2010s)</button>
+      <button class="era-btn" onclick="showEra(1, this)">KSSR / KSSM (2011 / 2017)</button>
+      <button class="era-btn" onclick="showEra(2, this)">Toward 2027 Curriculum</button>
+    </div>
+
+    <div class="era-panel active" id="era-0">
+      <h3>KBSR / KBSM: Content &amp; Exam Foundations</h3>
+      <p>Primarily <strong>subject-centered and exam-oriented</strong> (UPSR, PMR, SPM), emphasizing content mastery and the foundational 3M skills (<em>Membaca, Menulis, Mengira</em>).</p>
+      <div class="tag-row">
+        <span class="tag">Subject-Centered</span>
+        <span class="tag">3M Skills</span>
+        <span class="tag">Summative Exams</span>
+      </div>
+    </div>
+
+    <div class="era-panel" id="era-1">
+      <h3>KSSR / KSSM: Competency &amp; Holistic Shift</h3>
+      <p>Shifted toward <strong>competency-based and holistic education</strong>—introducing the 4th M (<em>Menaakul</em> / Reasoning), Higher-Order Thinking Skills (KBAT/HOTS), Classroom-Based Assessment (PBD), and 21st-century competencies.</p>
+      <div class="tag-row">
+        <span class="tag">4M + KBAT/HOTS</span>
+        <span class="tag">PBD Assessment</span>
+        <span class="tag">Holistic Growth</span>
+      </div>
+    </div>
+
+    <div class="era-panel" id="era-2">
+      <h3>Toward the 2027 School Curriculum: Flexible &amp; Future-Ready</h3>
+      <p>Moving away from rigid rote memorization toward <strong>flexible, learner-centered, and technology-integrated learning</strong>—demonstrating that curriculum evolves continuously alongside societal and workforce needs.</p>
+      <div class="tag-row">
+        <span class="tag">Learner-Centered</span>
+        <span class="tag">Digital Integration</span>
+        <span class="tag">Adaptive Learning</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showEra(idx, btn) {
+    document.querySelectorAll('.era-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.era-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('era-' + idx).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
